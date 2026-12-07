@@ -451,8 +451,8 @@ a { color: inherit; }
   .fine-divider { margin: 17px auto 15px; }
   .photo-showcase { margin: -8px auto 38px; }
   .photo-gallery { padding: 0 25px; }
-  .gallery-track { gap: 12px; padding: 8px 3px 13px; }
-  .gallery-frame { flex-basis: 82%; padding: 7px; }
+  .gallery-track { gap: 12px; padding: 8px 0px 13px;scroll-padding-left:0; scroll-snap-type: x mandatory}
+  .gallery-frame { flex: 0 0 82%; padding: 7px; scroll-snap-align: start; }
   .gallery-arrow { width: 30px; height: 30px; font-size: 21px; }
   .couple-section { padding: 34px 0 42px; }
   .section-kicker { font-size: 15px; line-height: 1.4; margin-bottom: 7px; }
