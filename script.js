@@ -354,7 +354,7 @@
     const scrollToSlide = (index) => {
       const slide = slides[index];
       if (!slide) return;
-      galleryTrack.scrollTo({ left: slide.offsetLeft - galleryTrack.offsetLeft, behavior: "smooth" });
+      galleryTrack.scrollTo({ left: Math.max(0, slide.offsetLeft - galleryTrack.offsetLeft), behavior: "smooth" });
       dots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
     };
     const currentIndex = () => {
