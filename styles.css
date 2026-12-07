@@ -474,8 +474,8 @@ a { color: inherit; }
   .event-label { font-size: 15px; line-height: 1.4; }
   .event-card h3 { font-size: clamp(21px, 5.8vw, 26px); line-height: 1.4; margin: 7px 0 16px; }
   .event-detail { grid-template-columns: 21px minmax(0, 1fr); gap: 8px; padding: 10px 0; }
-  .event-detail small { font-size: 20px; line-height: 1.35; margin-bottom: 3px; }
-  .event-detail p, .event-detail .address-line { font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+  .event-detail small { font-size: 19px; line-height: 1.35; margin-bottom: 3px; }
+  .event-detail p, .event-detail .address-line { font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
   .event-detail .address-line { margin-top: 2px; }
   .event-actions { padding-top: 13px; margin-top: 5px; gap: 10px; }
   .map-button { min-height: 44px; min-width: 205px; padding: 10px 17px; font-size: 15px; }
@@ -484,8 +484,8 @@ a { color: inherit; }
   .footer-blessing { font-size: 13px; line-height: 1.5; margin-top: 13px; }
   .scratch-heading { font-size: 14px; line-height: 1.35; }
   .scratch-hidden-date { font-size: 42px; line-height: 1.25; }
-  #weddingDateTime { font-size: 25px;}
-  #receptionDateTime { font-size: 25px;}
+  #weddingDateTime { font-size: 24px;}
+  #receptionDateTime { font-size: 24px;}
 }
 /* MOBILE — extra-small phones */
 @media (max-width: 390px) {
@@ -500,5 +500,5 @@ a { color: inherit; }
   .gallery-track { gap: 12px;}
   .gallery-frame { flex-basis: 86%; }
   .scratch-hidden-date { font-size: 35px;}
-  #weddingDateTime, #receptionDateTime { font-size: 21px;}
+  #weddingDateTime, #receptionDateTime { font-size: 20px;}
 }
