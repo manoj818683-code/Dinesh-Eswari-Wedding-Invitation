@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee4">
+  <meta name="description" content="కొండా వారి వివాహ ఆహ్వాన పత్రిక">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="కొండా వారి వివాహ ఆహ్వాన పత్రిక">
+  <meta property="og:description" content="మా వివాహ వేడుకకు విచ్చేసి వధూవరులను ఆశీర్వదించండి.">
+  <meta property="og:image" content="assets/temple-reference.jpg">
+  <title>కొండా వారి వివాహ ఆహ్వాన పత్రిక</title>
+  <link rel="icon" type="image/png" href="assets/temple-reference-original.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Full-screen opening scene. The two carved panels slide apart on click. -->
+  <section class="entry-screen" id="entryScreen" aria-label="వివాహ ఆహ్వాన పత్రిక తెరవండి">
+    <div class="entry-photo" id="entryPhoto" role="img" aria-label="సాంప్రదాయ దేవాలయ అలంకరణ"></div>
+    <div class="entry-wash" aria-hidden="true"></div>
+    <div class="entry-ornament" aria-hidden="true">
+      <span class="ornament-line"></span>
+      <span class="ornament-diamond">✥</span>
+      <span class="ornament-line"></span>
+    </div>
+    <div class="entry-copy">
+      <p class="entry-overline">శుభమస్తు</p>
+      <h1 id="entryHeadingTe">కొండా వారి వివాహ ఆహ్వాన పత్రిక</h1>
+      <button class="open-button" id="openInvitation" type="button">
+        <span class="open-button-en">Tap to open invitation</span>
+        <span class="open-arrow" aria-hidden="true">↗</span>
+      </button>
+      <p class="entry-hint">తలుపులు తెరిచి మా ఆనందంలో భాగస్వాములు కండి</p>
+    </div>
+    <div class="temple-door left-door" aria-hidden="true">
+      <div class="door-top"><span>✥</span><span>శ్రీ</span><span>✥</span></div>
+      <div class="door-border">
+        <div class="door-inner"><i class="door-vine">❧</i><i class="door-rosette">✺</i><i class="door-vine">❧</i></div>
+      </div>
+      <div class="door-bottom">✧　✧　✧</div>
+      <span class="door-handle"></span>
+    </div>
+    <div class="temple-door right-door" aria-hidden="true">
+      <div class="door-top"><span>✥</span><span>శ్రీ</span><span>✥</span></div>
+      <div class="door-border">
+        <div class="door-inner"><i class="door-vine">❧</i><i class="door-rosette">✺</i><i class="door-vine">❧</i></div>
+      </div>
+      <div class="door-bottom">✧　✧　✧</div>
+      <span class="door-handle"></span>
+    </div>
+    <div class="entry-bottom-mark" aria-hidden="true">❖</div>
+  </section>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="కొండా వారి వివాహ ఆహ్వాన పత్రిక">
+      <span class="brand-mark">శ్రీ</span>
+      <span class="brand-name">కొండా కుటుంబం <small>వివాహ వేడుక</small></span>
+    </a>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="సంగీతం ప్రారంభించండి">
+      <span class="music-icon" aria-hidden="true">♫</span>
+      <span id="musicLabel">సంగీతం వినండి</span>
+      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <main id="invitation" class="invitation-main">
+    <section class="hero-section" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>✦</span> శుభమస్తు <span>✦</span></p>
+        <h1 class="main-title" id="mainHeadingTe">కొండా వారి వివాహ ఆహ్వాన పత్రిక</h1>
+        <div class="fine-divider"><span></span><b>❖</b><span></span></div>
+        <p class="welcome-te" id="welcomeTelugu">మా జీవితంలో ఒక అందమైన కొత్త అధ్యాయానికి మీ ఆశీస్సులు కావాలి.</p>
+        
+      </div>
+    </section>
+
+    <section class="photo-showcase section-shell" aria-label="ఫోటోల చిత్ర శ్రేణి">
+      <div class="photo-gallery" aria-roledescription="carousel">
+        <button class="gallery-arrow gallery-prev" type="button" aria-label="మునుపటి చిత్రం">‹</button>
+        <div class="gallery-track" id="photoGalleryTrack">
+          <figure class="gallery-frame"><img src="assets/gallery-1.jpg" alt="వివాహ వేడుక నమూనా చిత్రం" loading="lazy"></figure>
+          <figure class="gallery-frame"><img src="assets/gallery-2.jpg" alt="వివాహ అలంకరణ నమూనా చిత్రం" loading="lazy"></figure>
+          <figure class="gallery-frame"><img src="assets/gallery-3.jpg" alt="వేడుక నమూనా చిత్రం" loading="lazy"></figure>
+          <figure class="gallery-frame"><img src="assets/gallery-4.jpg" alt="వివాహ జ్ఞాపక నమూనా చిత్రం" loading="lazy"></figure>
+        </div>
+        <button class="gallery-arrow gallery-next" type="button" aria-label="తదుపరి చిత్రం">›</button>
+      </div>
+      <div class="gallery-dots" aria-label="చిత్ర ఎంపిక">
+        <button type="button" class="gallery-dot is-active" aria-label="చిత్రం 1" data-slide="0"></button>
+        <button type="button" class="gallery-dot" aria-label="చిత్రం 2" data-slide="1"></button>
+        <button type="button" class="gallery-dot" aria-label="చిత్రం 3" data-slide="2"></button>
+        <button type="button" class="gallery-dot" aria-label="చిత్రం 4" data-slide="3"></button>
+      </div>
+    </section>
+
+    <section class="couple-section section-shell" aria-labelledby="coupleHeading">
+      <p class="section-kicker">రెండు కుటుంబాలు</p>
+      <h2 class="section-heading" id="coupleHeading">వధూవరులు</h2>
+      <article class="couple-card" aria-label="వధూవరులు">
+        <div class="couple-person groom-person">
+          <div class="person-symbol" aria-hidden="true">❋</div>
+          <p class="person-role">వరుడు </p>
+          <h3 class="couple-name groom-name" id="groomName">వరుడి పేరు</h3>
+          <p class="parent-label">తల్లిదండ్రులు</p>
+          <p class="parent-names" id="groomParents">తండ్రి పేరు & తల్లి పేరు</p>
+        </div>
+        <div class="couple-divider" aria-hidden="true"><span>✧</span><i>&amp;</i><span>✧</span></div>
+        <div class="couple-person bride-person">
+          <div class="person-symbol" aria-hidden="true">❀</div>
+          <p class="person-role">వధువు </p>
+          <h3 class="couple-name bride-name" id="brideName">వధువు పేరు</h3>
+          <p class="parent-label">తల్లిదండ్రులు</p>
+          <p class="parent-names" id="brideParents">తండ్రి పేరు & తల్లి పేరు</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="message-band">
+      <div class="message-inner">
+        <span class="message-flower" aria-hidden="true">❁</span>
+        <p class="message-te" id="messageTelugu">మీ కుటుంబ సమేతంగా విచ్చేసి వధూవరులను ఆశీర్వదించవలసిందిగా మనస్ఫూర్తిగా ఆహ్వానిస్తున్నాము.</p>
+        
+        <span class="message-flower" aria-hidden="true">❁</span>
+      </div>
+    </section>
+
+    <section class="events-section section-shell" aria-labelledby="eventsHeading">
+      <p class="section-kicker">మీ రాక కోసం ఎదురుచూస్తున్నాము</p>
+      <h2 class="section-heading" id="eventsHeading">వేడుకల వివరాలు</h2>
+      <div class="event-grid">
+        <article class="event-card" id="weddingCard">
+          <div class="event-icon" aria-hidden="true">❋</div>
+          <p class="event-label">మంగళ వాయిద్యాల నడుమ</p>
+          <h3>వివాహ మహోత్సవం</h3>
+          <div class="event-detail wedding-date-detail"><span class="detail-icon">◷</span><div class="wedding-date-content">
+            <div class="scratch-reveal" id="weddingScratch">
+              <p class="scratch-heading">వివాహ తేదీ</p>
+              <div class="scratch-pad" id="weddingScratchPad">
+                <div class="scratch-hidden-date" id="weddingHiddenDate" aria-live="polite">19/12/2026</div>
+                <canvas class="scratch-canvas" id="weddingScratchCanvas" role="button" tabindex="0" aria-label="వివాహ తేదీని చూడటానికి బంగారు తెరను తొలగించండి" title="వివాహ తేదీని చూడండి"></canvas>
+              </div>
+            </div>
+            <small>ముహూర్త సమయం</small><p id="weddingDateTime">04:36 AM</p>
+          </div></div>
+          <div class="event-detail"><span class="detail-icon">⌖</span><div><small>వేదిక</small><p id="weddingVenue">వివాహ వేదిక వివరాలు చేర్చాలి</p><p class="address-line" id="weddingAddress"></p></div></div>
+          <div class="event-actions">
+            <a class="map-button map-link is-disabled" id="weddingMap" href="#" target="_blank" rel="noopener" aria-disabled="true">⌖&nbsp; Open in Google Maps <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="event-card reception-card" id="receptionCard">
+          <div class="event-icon" aria-hidden="true">✿</div>
+          <p class="event-label">ఆత్మీయ కలయిక</p>
+          <h3>విందు & ఆత్మీయ స్వాగతం</h3>
+          <div class="event-detail"><span class="detail-icon">◷</span><div><small>తేదీ & సమయం</small><p id="receptionDateTime">తేదీ వివరాలు త్వరలో</p></div></div>
+          <div class="event-detail"><span class="detail-icon">⌖</span><div><small>వేదిక</small><p id="receptionVenue">రిసెప్షన్ వేదిక వివరాలు చేర్చాలి</p><p class="address-line" id="receptionAddress"></p></div></div>
+          <div class="event-actions">
+            <a class="map-button map-link is-disabled" id="receptionMap" href="#" target="_blank" rel="noopener" aria-disabled="true">⌖&nbsp; Open in Google Maps <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-ornament" aria-hidden="true">✥　❀　✥</div>
+      <p class="footer-te" id="footerTelugu">మీ రాక కోసం ఎదురుచూస్తూ…</p>
+      
+      <p class="footer-blessing">శుభమస్తు</p>
+    </footer>
+  </main>
+
+  <audio id="weddingMusic" preload="auto" loop>
+    <source src="assets/wedding-instrumental.wav" type="audio/wav">
+  </audio>
+  <noscript><p class="noscript">వ్యక్తిగత వివాహ వివరాలను చూడటానికి జావాస్క్రిప్ట్‌ను ప్రారంభించండి.</p></noscript>
+</body>
+</html>
