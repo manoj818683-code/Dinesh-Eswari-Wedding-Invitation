@@ -343,75 +343,123 @@
   }
 
   // Two-photo horizontal gallery: keep only gallery images 1 and 2.
-  function centreGalleryGap() {
-  if (!galleryTrack || gallerySlides.length < 2) return;
-   const first = gallerySlides[0];
-   const second = gallerySlides[1];
-   const trackRect = galleryTrack.getBoundingClientRect();
-   const firstRect = first.getBoundingClientRect();
-   const secondRect = second.getBoundingClientRect();
-   const gapCentre = (firstRect.right + secondRect.left) / 2;
-   galleryTrack.scrollLeft +=
-    gapCentre - trackRect.left - galleryTrack.clientWidth / 2;
-}
   const galleryTrack = byId("photoGalleryTrack");
+
   if (galleryTrack) {
-    const allSlides = Array.from(galleryTrack.querySelectorAll(".gallery-frame"));
+    const allSlides = Array.from(
+      galleryTrack.querySelectorAll(".gallery-frame")
+    );
+
+    // Keep only the first two images
     allSlides.slice(2).forEach((slide) => slide.remove());
-    const allDots = Array.from(document.querySelectorAll(".gallery-dot"));
-    allDots.slice(2).forEach((dot) => dot.remove());
-    const slides = Array.from(galleryTrack.querySelectorAll(".gallery-frame"));
-    const dots = Array.from(document.querySelectorAll(".gallery-dot"));
+
+    const slides = Array.from(
+      galleryTrack.querySelectorAll(".gallery-frame")
+    );
+
+    const dots = Array.from(
+      document.querySelectorAll(".gallery-dot")
+    );
+
+    // Centre the gap between the two images
+    const centreGalleryGap = () => {
+      if (slides.length < 2) return;
+
+      const firstRect = slides[0].getBoundingClientRect();
+      const secondRect = slides[1].getBoundingClientRect();
+      const trackRect = galleryTrack.getBoundingClientRect();
+
+      const gapCentre = (firstRect.right + secondRect.left) / 2;
+      const screenCentre = trackRect.left + galleryTrack.clientWidth / 2;
+
+      galleryTrack.scrollLeft += gapCentre - screenCentre;
+    };
+
+    // Centre the selected image when using arrows or dots
     const scrollToSlide = (index) => {
       const slide = slides[index];
       if (!slide) return;
-      galleryTrack.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-      dots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
-    };
-    const currentIndex = () => {
-      const center = galleryTrack.scrollLeft + galleryTrack.clientWidth / 2;
-      let best = 0, distance = Infinity;
-      slides.forEach((slide, i) => {
-        const mid = slide.offsetLeft + slide.offsetWidth / 2;
-        const d = Math.abs(mid - center);
-        if (d < distance) { distance = d; best = i; }
+
+      const trackRect = galleryTrack.getBoundingClientRect();
+      const slideRect = slide.getBoundingClientRect();
+
+      const slideCentre = slideRect.left + slideRect.width / 2;
+      const trackCentre = trackRect.left + galleryTrack.clientWidth / 2;
+
+      galleryTrack.scrollTo({
+        left: galleryTrack.scrollLeft + slideCentre - trackCentre,
+        behavior: "smooth"
       });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === index);
+      });
+    };
+
+    // Identify the image closest to the centre
+    const currentIndex = () => {
+      const trackRect = galleryTrack.getBoundingClientRect();
+      const trackCentre = trackRect.left + galleryTrack.clientWidth / 2;
+
+      let best = 0;
+      let distance = Infinity;
+
+      slides.forEach((slide, i) => {
+        const rect = slide.getBoundingClientRect();
+        const slideCentre = rect.left + rect.width / 2;
+        const difference = Math.abs(slideCentre - trackCentre);
+
+        if (difference < distance) {
+          distance = difference;
+          best = i;
+        }
+      });
+
       return best;
     };
+
+    // Previous and next buttons
     const prev = document.querySelector(".gallery-prev");
     const next = document.querySelector(".gallery-next");
-    if (prev) prev.addEventListener("click", () => scrollToSlide(Math.max(0, currentIndex() - 1)));
-    if (next) next.addEventListener("click", () => scrollToSlide(Math.min(slides.length - 1, currentIndex() + 1)));
-    dots.forEach((dot, i) => dot.addEventListener("click", () => scrollToSlide(i)));
+
+    if (prev) {
+      prev.addEventListener("click", () => {
+        scrollToSlide(Math.max(0, currentIndex() - 1));
+      });
+    }
+
+    if (next) {
+      next.addEventListener("click", () => {
+        scrollToSlide(Math.min(slides.length - 1, currentIndex() + 1));
+      });
+    }
+
+    // Image navigation dots
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => scrollToSlide(i));
+    });
+
+    // Update active dot after manual swiping
     let scrollTimer;
+
     galleryTrack.addEventListener("scroll", () => {
       window.clearTimeout(scrollTimer);
+
       scrollTimer = window.setTimeout(() => {
         const active = currentIndex();
-        dots.forEach((dot, i) => dot.classList.toggle("is-active", i === active));
-      }, 80);
+
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("is-active", i === active);
+        });
+      }, 100);
     }, { passive: true });
+
+    // Centre the gap when the gallery first loads
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        centreGalleryGap();
+      });
+    });
   }
-requestAnimationFrame(() => {
-centreGalleryGap();
-});
-function scrollToSlide(index) {
-  const slide = gallerySlides[index];
-  if (!slide || !galleryTrack) return;
-
-  const trackRect = galleryTrack.getBoundingClientRect();
-  const slideRect = slide.getBoundingClientRect();
-
-  const targetLeft =
-    galleryTrack.scrollLeft +
-    slideRect.left -
-    trackRect.left -
-    (galleryTrack.clientWidth - slideRect.width) / 2;
-
-  galleryTrack.scrollTo({
-    left: targetLeft,
-    behavior: "smooth"
-  });
-}
 })();
 
