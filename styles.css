@@ -483,7 +483,7 @@ a { color: inherit; }
   .footer-te { font-size: 17px; line-height: 1.5; }
   .footer-blessing { font-size: 13px; line-height: 1.5; margin-top: 13px; }
   .scratch-heading { font-size: 14px; line-height: 1.35; }
-  .scratch-hidden-date { font-size: 35px; line-height: 1.25; }
+  .scratch-hidden-date { font-size: 42px; line-height: 1.25; }
 }
 
 /* MOBILE — extra-small phones */
@@ -498,5 +498,5 @@ a { color: inherit; }
   .event-detail p, .event-detail .address-line { font-size: 14px; line-height: 1.5; }
   .gallery-track { gap: 12px;}
   .gallery-frame { flex-basis: 86%; }
-  .scratch-hidden-date { font-size: 31px;}
+  .scratch-hidden-date { font-size: 35px;}
 }
