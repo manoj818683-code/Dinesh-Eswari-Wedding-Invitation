@@ -343,6 +343,17 @@
   }
 
   // Two-photo horizontal gallery: keep only gallery images 1 and 2.
+  function centreGalleryGap() {
+  if (!galleryTrack || gallerySlides.length < 2) return;
+   const first = gallerySlides[0];
+   const second = gallerySlides[1];
+   const trackRect = galleryTrack.getBoundingClientRect();
+   const firstRect = first.getBoundingClientRect();
+   const secondRect = second.getBoundingClientRect();
+   const gapCentre = (firstRect.right + secondRect.left) / 2;
+   galleryTrack.scrollLeft +=
+    gapCentre - trackRect.left - galleryTrack.clientWidth / 2;
+}
   const galleryTrack = byId("photoGalleryTrack");
   if (galleryTrack) {
     const allSlides = Array.from(galleryTrack.querySelectorAll(".gallery-frame"));
@@ -381,4 +392,26 @@
       }, 80);
     }, { passive: true });
   }
+requestAnimationFrame(() => {
+centreGalleryGap();
+});
+function scrollToSlide(index) {
+  const slide = gallerySlides[index];
+  if (!slide || !galleryTrack) return;
+
+  const trackRect = galleryTrack.getBoundingClientRect();
+  const slideRect = slide.getBoundingClientRect();
+
+  const targetLeft =
+    galleryTrack.scrollLeft +
+    slideRect.left -
+    trackRect.left -
+    (galleryTrack.clientWidth - slideRect.width) / 2;
+
+  galleryTrack.scrollTo({
+    left: targetLeft,
+    behavior: "smooth"
+  });
+}
 })();
+
