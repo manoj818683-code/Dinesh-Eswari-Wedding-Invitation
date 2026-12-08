@@ -468,6 +468,7 @@ a { color: inherit; }
   .footer-blessing { font-size: 13px; line-height: 1.5; margin-top: 13px; }
   .scratch-heading { font-size: 14px; line-height: 1.35; }
   .scratch-hidden-date { font-size: 42px; line-height: 1.25; }
+  #weddingDate { font-size: 24px;}
   #weddingDateTime { font-size: 24px;}
   #receptionDateTime { font-size: 24px;}
 }
@@ -482,5 +483,5 @@ a { color: inherit; }
   .event-card { padding-left: 14px; padding-right: 14px; }
   .event-detail p, .event-detail .address-line { font-size: 18px; line-height: 1.5; }
   .scratch-hidden-date { font-size: 35px;}
-  #weddingDateTime, #receptionDateTime { font-size: 20px;}
+  #weddingDate, #weddingDateTime, #receptionDateTime { font-size: 20px;}
 }
