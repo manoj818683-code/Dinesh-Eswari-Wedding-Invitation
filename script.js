@@ -33,7 +33,7 @@
     // వివాహ వివరాలు — Wedding
     wedding: {
       date: "2026-12-19",
-      startTime: "04:36",
+      startTime: "04:36 (తెల్లవారితే ఆదివారం)",
       venue: "Mahalakshmi Subha Vedhika, LS Landmark",
       address: "Malikipuram, Sakinetipalli Mandal, Dr. B.R. Ambedkar Konaseema District",
       venueTe: "మహాలక్ష్మి శుభ వేదిక, ఎల్.ఎస్. ల్యాండ్‌మార్క్",
