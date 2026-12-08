@@ -105,10 +105,9 @@
     let dateTime = "";
 
     if (prefix === "wedding") {
-      // The wedding date is intentionally concealed beneath the scratch card.
-      dateTime = start || "";
-      setText("weddingHiddenDate", date || "వివాహ తేదీ త్వరలో");
-    } else if (date && start && end) {
+  setText("weddingDate", date || "");
+  dateTime = start || "";
+} else if (date && start && end) {
       dateTime = `${date} · ${start} – ${end}`;
     } else if (date && start) {
       dateTime = `${date} · ${start}`;
@@ -146,135 +145,7 @@
   renderEvent("wedding", data.wedding || {}, "వివాహ వేదిక వివరాలు చేర్చాలి");
   renderEvent("reception", data.reception || {}, "రిసెప్షన్ వేదిక వివరాలు చేర్చాలి");
 
-  // Scratch-off wedding date reveal. Works with mouse, touch, pen, and keyboard.
-  const scratchPad = byId("weddingScratchPad");
-  const scratchCanvas = byId("weddingScratchCanvas");
-  const scratchBlock = byId("weddingScratch");
-
-  if (scratchPad && scratchCanvas && scratchBlock) {
-    const scratchContext = scratchCanvas.getContext("2d", { willReadFrequently: true });
-    let scratching = false;
-    let lastPoint = null;
-    let scratchRevealed = false;
-
-    function paintScratchCover() {
-      if (!scratchContext || scratchRevealed) return;
-      const rect = scratchPad.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      scratchCanvas.width = Math.round(rect.width * ratio);
-      scratchCanvas.height = Math.round(rect.height * ratio);
-      scratchContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const width = rect.width;
-      const height = rect.height;
-      const gradient = scratchContext.createLinearGradient(0, 0, width, height);
-      gradient.addColorStop(0, "#d8c49d");
-      gradient.addColorStop(0.48, "#f2e7ce");
-      gradient.addColorStop(1, "#c7ad7d");
-      scratchContext.globalCompositeOperation = "source-over";
-      scratchContext.fillStyle = gradient;
-      scratchContext.fillRect(0, 0, width, height);
-
-      // Fine engraved lines and a traditional central ornament.
-      scratchContext.strokeStyle = "rgba(117, 87, 45, .22)";
-      scratchContext.lineWidth = 1;
-      for (let x = -height; x < width + height; x += 13) {
-        scratchContext.beginPath();
-        scratchContext.moveTo(x, 0);
-        scratchContext.lineTo(x + height, height);
-        scratchContext.stroke();
-      }
-      scratchContext.fillStyle = "rgba(110, 82, 43, .60)";
-      scratchContext.textAlign = "center";
-      scratchContext.textBaseline = "middle";
-      scratchContext.font = "22px Georgia, serif";
-      scratchContext.fillText("✥", width / 2, 23);
-      scratchContext.font = "600 13px sans-serif";
-      scratchContext.letterSpacing = "0px";
-      scratchContext.fillText("Scratch to Reveal", width / 2, 55);
-      scratchContext.font = "12px sans-serif";
-      scratchContext.fillText("✧ Marriage Date ✧", width / 2, 75);
-      scratchContext.globalCompositeOperation = "destination-over";
-    }
-
-    function revealWeddingDate() {
-      if (scratchRevealed) return;
-      scratchRevealed = true;
-      scratchPad.classList.add("is-revealed");
-      scratchBlock.classList.add("is-revealed");
-      scratchCanvas.setAttribute("aria-label", "వివాహ తేదీ వెల్లడైంది");
-    }
-
-    function scratchPoint(event) {
-      const rect = scratchCanvas.getBoundingClientRect();
-      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
-    }
-
-    function eraseTo(point) {
-      if (!scratchContext || !lastPoint) return;
-      scratchContext.globalCompositeOperation = "destination-out";
-      scratchContext.lineCap = "round";
-      scratchContext.lineJoin = "round";
-      scratchContext.lineWidth = 38;
-      scratchContext.beginPath();
-      scratchContext.moveTo(lastPoint.x, lastPoint.y);
-      scratchContext.lineTo(point.x, point.y);
-      scratchContext.stroke();
-      scratchContext.beginPath();
-      scratchContext.arc(point.x, point.y, 19, 0, Math.PI * 2);
-      scratchContext.fill();
-      lastPoint = point;
-    }
-
-    function scratchedEnough() {
-      if (!scratchContext || !scratchCanvas.width || !scratchCanvas.height) return false;
-      const pixels = scratchContext.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
-      const stepX = Math.max(8, Math.floor(scratchCanvas.width / 45));
-      const stepY = Math.max(8, Math.floor(scratchCanvas.height / 12));
-      let checked = 0;
-      let cleared = 0;
-      for (let y = Math.floor(stepY / 2); y < scratchCanvas.height; y += stepY) {
-        for (let x = Math.floor(stepX / 2); x < scratchCanvas.width; x += stepX) {
-          checked += 1;
-          if (pixels[(y * scratchCanvas.width + x) * 4 + 3] < 40) cleared += 1;
-        }
-      }
-      return checked > 0 && cleared / checked >= 0.30;
-    }
-
-    scratchCanvas.addEventListener("pointerdown", (event) => {
-      if (scratchRevealed || !scratchContext) return;
-      scratching = true;
-      lastPoint = scratchPoint(event);
-      if (scratchCanvas.setPointerCapture) scratchCanvas.setPointerCapture(event.pointerId);
-      eraseTo(lastPoint);
-      event.preventDefault();
-    });
-    scratchCanvas.addEventListener("pointermove", (event) => {
-      if (!scratching || scratchRevealed) return;
-      eraseTo(scratchPoint(event));
-      event.preventDefault();
-    });
-    function finishScratching() {
-      if (!scratching) return;
-      scratching = false;
-      lastPoint = null;
-      if (scratchedEnough()) revealWeddingDate();
-    }
-    scratchCanvas.addEventListener("pointerup", finishScratching);
-    scratchCanvas.addEventListener("pointercancel", finishScratching);
-    scratchCanvas.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        revealWeddingDate();
-      }
-    });
-    paintScratchCover();
-    window.addEventListener("resize", () => {
-      if (!scratchRevealed) paintScratchCover();
-    }, { passive: true });
-  }
-
+  
   // Door-opening interaction. Music starts only after the guest's click.
   const entry = byId("entryScreen");
   const openButton = byId("openInvitation");
