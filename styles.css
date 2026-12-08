@@ -118,7 +118,7 @@ a { color: inherit; }
 .entry-screen.is-opening .right-door { transform: translateX(102%) rotateY(-10deg); filter: brightness(.92); }
 .entry-screen.is-opening .entry-copy { opacity: 0; transition: opacity .35s ease; }
 
-/* Wedding-date scratch reveal */
+/* Wedding-date */
 .wedding-date-detail { align-items: flex-start; }
 .wedding-date-content { width: 100%; min-width: 0; }
 .wedding-date-content > p { margin-bottom: 9px; }
@@ -425,18 +425,8 @@ a { color: inherit; }
   gap: 10px;
 }
 
-.wedding-time-row #weddingDateTime {
-  margin: 0;
-  font-weight: 700;
-}
-
-.wedding-time-note {
-  color: #9b7135;
-  font-family: var(--telugu);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-}
+.wedding-time-row #weddingDateTime {margin: 0;font-weight: 400;}
+.wedding-time-note {font-family: var(--telugu);font-size: 16px;  font-weight: 400;line-height: 1.5;}
 
 /* MOBILE — compact line spacing, comfortable Telugu text, and tidy sections */
 @media (max-width: 760px) {
