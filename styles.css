@@ -235,7 +235,7 @@ a { color: inherit; }
 
 /* MOBILE — phones and small tablets (base responsive layout) */
 @media (max-width: 760px) {
-  body { background-attachment: scroll; background-position: center top; }
+   body {background-image: linear-gradient(rgba(243,238,228,.53), rgba(243,238,228,.53)), url("assets/temple-reference-mobile.jpg"); background-size: cover;  background-position: center center;  background-repeat: no-repeat;  background-attachment: scroll;}
   .entry-copy { margin-top: 12vh; padding: 25px 17px; width: min(91vw, 560px); }
   .entry-copy h1 { font-size: clamp(23px, 6vw, 33px); }
   .entry-overline { font-size: 9px; }
@@ -484,16 +484,6 @@ a { color: inherit; }
   #weddingDateTime { font-size: 24px;}
   #receptionDateTime { font-size: 24px;}
   .wedding-time-note {font-size: 22px;}
-  body {
-  background-image:
-    linear-gradient(rgba(243,238,228,.53), rgba(243,238,228,.53)),
-    url("assets/temple-reference-mobile.jpg");
-
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-attachment: scroll;
-}
 }
 
 /* MOBILE — extra-small phones */
