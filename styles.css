@@ -235,7 +235,14 @@ a { color: inherit; }
 
 /* MOBILE — phones and small tablets (base responsive layout) */
 @media (max-width: 760px) {
-   body {background-image: linear-gradient(rgba(243,238,228,.53), rgba(243,238,228,.53)), url("assets/temple-reference-mobile.jpg"); background-size: cover;  background-position: center center;  background-repeat: no-repeat;  background-attachment: scroll;}
+  .entry-photo {  background-image: url("assets/temple-reference-mobile.jpg");  background-position: center center;  background-size: 100% 100%;  background-repeat: no-repeat;} 
+  body {  background-image:  linear-gradient( rgba(243,238,228,.53),  rgba(243,238,228,.53) ),
+    url("assets/temple-reference-mobile.jpg");
+  background-size: 100% 100vh;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
   .entry-copy { margin-top: 12vh; padding: 25px 17px; width: min(91vw, 560px); }
   .entry-copy h1 { font-size: clamp(23px, 6vw, 33px); }
   .entry-overline { font-size: 9px; }
