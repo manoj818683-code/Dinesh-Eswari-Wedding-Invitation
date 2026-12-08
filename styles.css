@@ -484,8 +484,7 @@ a { color: inherit; }
   #weddingDateTime { font-size: 24px;}
   #receptionDateTime { font-size: 24px;}
   .wedding-time-note {font-size: 22px;}
-}
-body {
+  body {
   background-image:
     linear-gradient(rgba(243,238,228,.53), rgba(243,238,228,.53)),
     url("assets/temple-reference-mobile.jpg");
@@ -495,6 +494,8 @@ body {
   background-repeat: no-repeat;
   background-attachment: scroll;
 }
+}
+
 /* MOBILE — extra-small phones */
 @media (max-width: 390px) {
   .entry-copy { padding: 19px 13px; }
