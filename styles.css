@@ -933,3 +933,16 @@ body, h1, h2, h3, p, small, span, div, button { font-synthesis: none; }
 @media (prefers-reduced-motion: reduce) {
   .frame-photo, .frame-photo::before, .frame-photo::after, .photo-amp, .photo-gallery::before, .photo-gallery::after { animation: none !important; }
 }
+
+/* Headroom: the photo sits low in the arch and its top melts into a warm golden glow */
+.frame-clip {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background: radial-gradient(120% 70% at 50% 0%, #fff4d6 0%, #f1dca5 55%, #dcc08a 100%);
+}
+.frame-clip::before { display: none; }
+.frame-clip img {
+  position: relative; z-index: 1; width: 100%; height: 84%; flex: none;
+  object-fit: cover; object-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 9%, #000 22%);
+          mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 9%, #000 22%);
+}
