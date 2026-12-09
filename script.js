@@ -200,7 +200,9 @@
         const heading = byId("top");
         if (heading) heading.setAttribute("tabindex", "-1");
         revealUi();
-        window.setTimeout(() => setAuto(true), 3200);
+        // Cards glide up over the hands first; then the hands dissolve away slowly.
+        window.setTimeout(() => document.documentElement.classList.add("hands-gone"), 1500);
+        window.setTimeout(() => setAuto(true), 4600);
       }, 1900);
     });
   }

@@ -838,8 +838,21 @@ body, h1, h2, h3, p, small, span, div, button { font-synthesis: none; }
   /* same artwork, same fit as the entry photo, with the clasped hands removed:
      the hands are shown once, in the opening scene, and don't peek between panels */
   body {
-    background-image: linear-gradient(rgba(243,238,228,.14), rgba(243,238,228,.14)), url("assets/temple-bg-clean-mobile.jpg");
+    background-image: linear-gradient(rgba(243,238,228,.14), rgba(243,238,228,.14)), url("assets/temple-reference-mobile.jpg");
     background-size: 100% 100vh; background-position: center top; background-repeat: no-repeat; background-attachment: fixed;
   }
+  /* hands-free copy sits on top, invisible at first, and dissolves in once the cards have arrived */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+    background: linear-gradient(rgba(243,238,228,.14), rgba(243,238,228,.14)), url("assets/temple-bg-clean-mobile.jpg") center top / 100% 100% no-repeat;
+    transition: opacity 2.6s cubic-bezier(.4,0,.2,1);
+  }
+  .hands-gone body::before { opacity: 1; }
   .entry-photo { transform: none; filter: none; }
 }
+
+/* First screen: the emblem and the couple card drift up slowly over the artwork */
+.entry-screen { transition: opacity 1.8s cubic-bezier(.4,0,.2,1), visibility 1.8s; }
+.js .hero-copy.reveal { transform: translateY(120px) scale(.96); transition-duration: 2s; transition-delay: .5s; }
+.js .brand.reveal { transform: translateY(40px) scale(.9); transition-duration: 1.8s; transition-delay: .9s; }
+.js .hero-copy.reveal.in, .js .brand.reveal.in { transform: none; }
