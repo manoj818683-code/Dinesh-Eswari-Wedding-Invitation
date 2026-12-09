@@ -934,15 +934,23 @@ body, h1, h2, h3, p, small, span, div, button { font-synthesis: none; }
   .frame-photo, .frame-photo::before, .frame-photo::after, .photo-amp, .photo-gallery::before, .photo-gallery::after { animation: none !important; }
 }
 
-/* Headroom: the photo sits low in the arch and its top melts into a warm golden glow */
-.frame-clip {
-  display: flex; flex-direction: column; justify-content: flex-end;
-  background: radial-gradient(120% 70% at 50% 0%, #fff4d6 0%, #f1dca5 55%, #dcc08a 100%);
-}
+/* Portraits: the photo files carry their own extended headroom, so they fill the arch edge to edge */
+.frame-clip { display: block; aspect-ratio: 557 / 826; background: #d9c9a3; }
 .frame-clip::before { display: none; }
-.frame-clip img {
-  position: relative; z-index: 1; width: 100%; height: 84%; flex: none;
-  object-fit: cover; object-position: center top;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 9%, #000 22%);
-          mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 9%, #000 22%);
+.frame-clip img { position: relative; z-index: 1; width: 100%; height: 100%; flex: none; object-fit: cover; object-position: center top; -webkit-mask-image: none; mask-image: none; }
+
+/* Divine hands emblem between the two portraits (replaces the "&" medallion) */
+@keyframes hands-float { 0%,100% { transform: translate(-50%,-50%) translateY(0); } 50% { transform: translate(-50%,-50%) translateY(-7px); } }
+@keyframes hands-glow  { 0%,100% { opacity: .55; transform: translate(-50%,-50%) scale(.92); } 50% { opacity: 1; transform: translate(-50%,-50%) scale(1.12); } }
+.photo-amp {
+  width: 52px; height: 142px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  top: 42%; display: block; animation: hands-float 4.2s ease-in-out infinite;
 }
+.photo-amp::before {            /* soft golden halo behind the hands */
+  content: ""; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,236,170,.95) 0%, rgba(255,236,170,.4) 45%, transparent 70%);
+  animation: hands-glow 4.2s ease-in-out infinite;
+}
+.photo-amp img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(52,30,20,.35)); }
+@media (max-width: 760px) { .photo-amp { width: 46px; height: 126px; top: 41%; } }
+@media (prefers-reduced-motion: reduce) { .photo-amp, .photo-amp::before { animation: none !important; } }
