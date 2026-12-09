@@ -626,3 +626,9 @@ a { color: inherit; }
 .main-title, .groom-name { color: #6e1a29; }
 .bride-name { color: #8c2a3b; }
 .map-button { background: linear-gradient(135deg, #6e1a29 0%, #8c2a3b 55%, #6e1a29 100%); border-color: #d9b46a; }
+
+/* Header: centred Vinayaka emblem with the family name beneath */
+.site-header { justify-content: center; }
+.brand { flex-direction: column; gap: 4px; padding: 12px 30px 10px; border-radius: 28px; text-align: center; }
+.brand-mark { width: 64px; height: 64px; background: #6e1a29; border: 1.5px solid #d9b46a; display: grid; place-items: center; }
+.brand-name { font-size: 20px; line-height: 1.4; }
