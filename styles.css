@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;600&family=Suravaram&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;600&family=NTR&family=Suravaram&display=swap');
 
 :root {
   --paper: #f3eee4;
@@ -828,3 +828,6 @@ body, h1, h2, h3, p, small, span, div, button { font-synthesis: none; }
 .js .section-heading.reveal::after { transform: scaleX(0); transition: transform 1.2s .35s cubic-bezier(.16,1,.3,1); }
 .js .section-heading.reveal.in::after { transform: scaleX(1); }
 .map-button, .auto-scroll { transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s, background .3s, opacity .5s; }
+
+/* ---------- Typography: NTR for all Telugu text ---------- */
+:root { --telugu: "NTR", "Suravaram", "Noto Serif Telugu", "Nirmala UI", "Gautami", serif; }
