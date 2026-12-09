@@ -146,6 +146,8 @@
 
   const names = `${safe(data.groom && data.groom.name)} & ${safe(data.bride && data.bride.name)}`;
   const weddingDay = formatDate(safe(data.wedding && data.wedding.date));
+  setText("groomCaption", safe(data.groom && data.groom.name, "వరుడు"));
+  setText("brideCaption", safe(data.bride && data.bride.name, "వధువు"));
   setText("entryNames", names);
   setText("heroNames", names);
   setText("entryDate", weddingDay);
