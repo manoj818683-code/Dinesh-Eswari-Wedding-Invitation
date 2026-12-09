@@ -739,7 +739,7 @@ html { scroll-behavior: auto; }
 .welcome-te { color: #3a2f24; }
 
 /* Photos: arches */
-.gallery-track { padding-bottom: 38px; }
+.gallery-track { padding-bottom: 20px; }
 .gallery-frame {
   border: 0; padding: 6px; border-radius: 999px 999px 22px 22px;
   background: linear-gradient(160deg, #fffdf8, #e8cf98);
@@ -747,7 +747,6 @@ html { scroll-behavior: auto; }
 }
 .gallery-frame::before { display: none; }
 .gallery-frame img { border: 0; border-radius: 999px 999px 17px 17px; }
-.gallery-frame:nth-child(2) { margin-top: 30px; margin-bottom: -30px; }
 
 /* Cards inside panels */
 .couple-card, .event-card {
@@ -771,9 +770,7 @@ html { scroll-behavior: auto; }
 }
 
 /* ---------- Scroll reveal ---------- */
-.js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
-.js .reveal.in { opacity: 1; transform: none; }
-.js .event-card.reveal:nth-child(2) { transition-delay: .12s; }
+
 
 /* ---------- Auto-scroll control + progress ---------- */
 .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; pointer-events: none; }
@@ -805,3 +802,29 @@ html { scroll-behavior: auto; }
 :root { --telugu: "Suravaram", "Noto Serif Telugu", "Nirmala UI", "Gautami", serif; }
 body, h1, h2, h3, p, small, span, div, button { font-synthesis: none; }
 .hero-names, .entry-names { line-height: 1.35; }
+
+/* ---------- Smoother, staggered motion ---------- */
+.js .reveal {
+  opacity: 0; transform: translateY(38px) scale(.975); will-change: opacity, transform;
+  transition: opacity 1.1s cubic-bezier(.16,1,.3,1), transform 1.1s cubic-bezier(.16,1,.3,1);
+}
+.js .reveal.in { opacity: 1; transform: none; will-change: auto; }
+/* the two photos rise together, drifting in from their own side, at the same level */
+.js .gallery-frame.reveal:nth-child(1) { transform: translateX(-36px) scale(.95); }
+.js .gallery-frame.reveal:nth-child(2) { transform: translateX(36px) scale(.95); transition-delay: .12s; }
+.js .gallery-frame.reveal.in { transform: none; }
+.gallery-frame { overflow: hidden; }
+.js .gallery-frame img { transform: scale(1.14); transition: transform 2.2s cubic-bezier(.16,1,.3,1); }
+.js .gallery-frame.in img { transform: none; }
+/* small details follow one after another */
+.js .event-detail.reveal { transform: translateY(18px); transition-duration: .9s; }
+.js .event-detail.reveal.in { transform: none; }
+.js .event-detail.reveal + .event-detail.reveal { transition-delay: .14s; }
+.js .bride-person.reveal { transition-delay: .15s; }
+.js .event-card.reveal:nth-child(2) { transition-delay: .14s; }
+.js .section-heading.reveal { transform: translateY(20px); }
+.js .section-heading.reveal.in { transform: none; }
+.section-heading::after { transform-origin: center; }
+.js .section-heading.reveal::after { transform: scaleX(0); transition: transform 1.2s .35s cubic-bezier(.16,1,.3,1); }
+.js .section-heading.reveal.in::after { transform: scaleX(1); }
+.map-button, .auto-scroll { transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s, background .3s, opacity .5s; }

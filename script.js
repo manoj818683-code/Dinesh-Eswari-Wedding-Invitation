@@ -216,7 +216,7 @@
   // Scroll-reveal animation
   // ============================================================
   const revealTargets = document.querySelectorAll(
-    ".hero-copy, .photo-gallery, .couple-section, .couple-person, .message-inner, .events-section, .event-card, .site-footer"
+    ".hero-copy, .gallery-frame, .couple-section, .couple-person, .message-inner, .events-section, .section-heading, .event-card, .event-detail, .site-footer"
   );
   revealTargets.forEach((el) => el.classList.add("reveal"));
   if ("IntersectionObserver" in window) {
@@ -238,9 +238,10 @@
   const autoIcon = byId("autoIcon");
   const autoLabel = byId("autoLabel");
   const bar = document.querySelector(".scroll-progress i");
-  const SPEED = 42; // pixels per second
+  const SPEED = 78; // pixels per second (cruising speed)
+  const RAMP = 1.2; // seconds to ease up to full speed
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let autoOn = false, last = 0, acc = 0, raf = 0;
+  let autoOn = false, last = 0, pos = 0, ramp = 0, raf = 0;
 
   function revealUi() { if (autoBtn) autoBtn.classList.remove("is-hidden"); }
 
@@ -255,15 +256,14 @@
 
   function tick(now) {
     if (!autoOn) return;
-    acc += ((now - last) / 1000) * SPEED;
+    const dt = Math.min(0.05, (now - last) / 1000); // clamp so a hiccup never jumps the page
     last = now;
+    ramp = Math.min(1, ramp + dt / RAMP);
+    const eased = ramp * ramp * (3 - 2 * ramp); // smoothstep ease-in from a standstill
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (acc >= 1) {
-      const step = Math.floor(acc);
-      acc -= step;
-      window.scrollBy({ top: step, behavior: "instant" });
-    }
-    if (window.scrollY >= max - 2) { setAuto(false); return; }
+    pos = Math.min(max, pos + SPEED * eased * dt);
+    window.scrollTo({ top: pos, behavior: "instant" });
+    if (pos >= max - 1) { setAuto(false); return; }
     raf = requestAnimationFrame(tick);
   }
 
@@ -275,7 +275,7 @@
     if (on) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (window.scrollY >= max - 2) window.scrollTo({ top: 0, behavior: "instant" });
-      last = performance.now(); acc = 0;
+      pos = window.scrollY; ramp = 0; last = performance.now();
       raf = requestAnimationFrame(tick);
     }
     paintAuto();
