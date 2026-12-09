@@ -123,6 +123,8 @@
     setLink(`${prefix}Map`, buildMapUrl(event));
   }
 
+  document.documentElement.classList.add("js");
+
   // Fill all editable invitation copy.
   document.title = safe(data.pageTitle, "కొండా వారి వివాహ ఆహ్వాన పత్రిక");
   setText("entryHeadingTe", safe(data.headingTelugu, "కొండా వారి వివాహ ఆహ్వాన పత్రిక"));
@@ -141,6 +143,13 @@
   const photo = safe(data.photo, "assets/temple-reference.jpg");
   const entryPhoto = byId("entryPhoto");
   if (entryPhoto) entryPhoto.style.backgroundImage = `url("${photo.replace(/["\\]/g, "")}")`;
+
+  const names = `${safe(data.groom && data.groom.name)} & ${safe(data.bride && data.bride.name)}`;
+  const weddingDay = formatDate(safe(data.wedding && data.wedding.date));
+  setText("entryNames", names);
+  setText("heroNames", names);
+  setText("entryDate", weddingDay);
+  setText("heroDate", weddingDay);
 
   renderEvent("wedding", data.wedding || {}, "వివాహ వేదిక వివరాలు చేర్చాలి");
   renderEvent("reception", data.reception || {}, "రిసెప్షన్ వేదిక వివరాలు చేర్చాలి");
@@ -186,6 +195,9 @@
         window.setTimeout(() => entry.remove(), 700);
         const heading = byId("top");
         if (heading) heading.setAttribute("tabindex", "-1");
+        window.scrollTo({ top: 0, behavior: "instant" });
+        revealUi();
+        window.setTimeout(() => setAuto(true), 1800);
       }, 3000);
     });
   }
@@ -199,4 +211,90 @@
     });
     window.addEventListener("pagehide", () => { wantsMusic = false; audio.pause(); });
   }
+
+  // ============================================================
+  // Scroll-reveal animation
+  // ============================================================
+  const revealTargets = document.querySelectorAll(
+    ".hero-copy, .photo-gallery, .couple-section, .couple-person, .message-inner, .events-section, .event-card, .site-footer"
+  );
+  revealTargets.forEach((el) => el.classList.add("reveal"));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((items) => {
+      items.forEach((item) => {
+        if (item.isIntersecting) { item.target.classList.add("in"); io.unobserve(item.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealTargets.forEach((el) => io.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add("in"));
+  }
+
+  // ============================================================
+  // Auto-scroll with pause / play
+  // Any touch, wheel or key press pauses it; the button resumes it.
+  // ============================================================
+  const autoBtn = byId("autoScroll");
+  const autoIcon = byId("autoIcon");
+  const autoLabel = byId("autoLabel");
+  const bar = document.querySelector(".scroll-progress i");
+  const SPEED = 42; // pixels per second
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let autoOn = false, last = 0, acc = 0, raf = 0;
+
+  function revealUi() { if (autoBtn) autoBtn.classList.remove("is-hidden"); }
+
+  function paintAuto() {
+    if (!autoBtn) return;
+    autoBtn.setAttribute("aria-pressed", String(autoOn));
+    autoBtn.setAttribute("aria-label", autoOn ? "Pause auto-scroll" : "Resume auto-scroll");
+    autoBtn.classList.toggle("is-paused", !autoOn);
+    if (autoIcon) autoIcon.textContent = autoOn ? "❚❚" : "▶";
+    if (autoLabel) autoLabel.textContent = autoOn ? "Pause" : "Auto-scroll";
+  }
+
+  function tick(now) {
+    if (!autoOn) return;
+    acc += ((now - last) / 1000) * SPEED;
+    last = now;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (acc >= 1) {
+      const step = Math.floor(acc);
+      acc -= step;
+      window.scrollBy({ top: step, behavior: "instant" });
+    }
+    if (window.scrollY >= max - 2) { setAuto(false); return; }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function setAuto(on) {
+    if (on && reduceMotion) on = false;
+    if (on === autoOn) { paintAuto(); return; }
+    autoOn = on;
+    cancelAnimationFrame(raf);
+    if (on) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY >= max - 2) window.scrollTo({ top: 0, behavior: "instant" });
+      last = performance.now(); acc = 0;
+      raf = requestAnimationFrame(tick);
+    }
+    paintAuto();
+  }
+
+  if (autoBtn) {
+    autoBtn.addEventListener("click", () => setAuto(!autoOn));
+    ["touchstart", "wheel", "keydown"].forEach((type) =>
+      window.addEventListener(type, (e) => {
+        if (autoBtn.contains(e.target)) return;
+        setAuto(false);
+      }, { passive: true })
+    );
+    document.addEventListener("visibilitychange", () => { if (document.hidden) setAuto(false); });
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!bar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+  }, { passive: true });
 })();

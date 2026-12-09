@@ -16,6 +16,21 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ganesha" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M37 30 L41 15 L50 22 L59 15 L63 30 Z" fill="#e6c482"/>
+        <ellipse cx="27" cy="48" rx="15" ry="19" fill="#8c2a3b" stroke="#e6c482" stroke-width="2.5"/>
+        <ellipse cx="73" cy="48" rx="15" ry="19" fill="#8c2a3b" stroke="#e6c482" stroke-width="2.5"/>
+        <ellipse cx="50" cy="48" rx="17" ry="20" fill="#6e1a29" stroke="#e6c482" stroke-width="2.5"/>
+        <circle cx="43" cy="43" r="2" fill="#e6c482"/><circle cx="57" cy="43" r="2" fill="#e6c482"/>
+        <path d="M50 33 V38" stroke="#e6c482" stroke-width="2.5"/>
+        <path d="M50 50 C50 66 50 76 42 81 C36 84 33 76 40 74" stroke="#e6c482" stroke-width="6"/>
+        <path d="M57 62 Q63 71 59 77" stroke="#fff6e0" stroke-width="2.5"/>
+      </g>
+    </symbol>
+  </svg>
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
   <div class="paper-grain" aria-hidden="true"></div>
 
   <!-- Full-screen opening scene. The two carved panels slide apart on click. -->
@@ -28,8 +43,11 @@
       <span class="ornament-line"></span>
     </div>
     <div class="entry-copy">
+      <span class="entry-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#ganesha"/></svg></span>
       <p class="entry-overline">శుభమస్తు</p>
+      <div class="entry-names" id="entryNames"></div>
       <h1 id="entryHeadingTe">కొండా వారి వివాహ ఆహ్వాన పత్రిక</h1>
+      <div class="entry-date" id="entryDate"></div>
       <button class="open-button" id="openInvitation" type="button">
         <span class="open-button-en">Tap to open invitation</span>
         <span class="open-arrow" aria-hidden="true">↗</span>
@@ -57,19 +75,7 @@
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="కొండా వారి వివాహ ఆహ్వాన పత్రిక">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 100 100" width="50" height="50" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M37 30 L41 15 L50 22 L59 15 L63 30 Z" fill="#e6c482"/>
-          <ellipse cx="27" cy="48" rx="15" ry="19" fill="#8c2a3b" stroke="#e6c482" stroke-width="2.5"/>
-          <ellipse cx="73" cy="48" rx="15" ry="19" fill="#8c2a3b" stroke="#e6c482" stroke-width="2.5"/>
-          <ellipse cx="50" cy="48" rx="17" ry="20" fill="#6e1a29" stroke="#e6c482" stroke-width="2.5"/>
-          <circle cx="43" cy="43" r="2" fill="#e6c482"/><circle cx="57" cy="43" r="2" fill="#e6c482"/>
-          <path d="M50 33 V38" stroke="#e6c482" stroke-width="2.5"/>
-          <path d="M50 50 C50 66 50 76 42 81 C36 84 33 76 40 74" stroke="#e6c482" stroke-width="6"/>
-          <path d="M57 62 Q63 71 59 77" stroke="#fff6e0" stroke-width="2.5"/>
-        </svg>
-      </span>
-      <span class="brand-name">కొండా కుటుంబం</span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#ganesha"/></svg></span>
     </a>
   </header>
 
@@ -77,8 +83,10 @@
     <section class="hero-section" id="top">
       <div class="hero-copy">
         <p class="eyebrow"><span>✦</span> శుభమస్తు <span>✦</span></p>
-        <h1 class="main-title" id="mainHeadingTe">కొండా వారి వివాహ ఆహ్వాన పత్రిక</h1>
+        <div class="hero-names" id="heroNames"></div>
+        <div class="hero-date" id="heroDate"></div>
         <div class="fine-divider"><span></span><b>❖</b><span></span></div>
+        <h1 class="main-title" id="mainHeadingTe">కొండా వారి వివాహ ఆహ్వాన పత్రిక</h1>
         <p class="welcome-te" id="welcomeTelugu">మా జీవితంలో ఒక అందమైన కొత్త అధ్యాయానికి మీ ఆశీస్సులు కావాలి.</p>
         
       </div>
@@ -165,6 +173,11 @@
       <p class="footer-blessing">శుభమస్తు</p>
     </footer>
   </main>
+
+  <button class="auto-scroll is-hidden" id="autoScroll" type="button" aria-pressed="true" aria-label="Pause auto-scroll">
+    <span class="ico" id="autoIcon" aria-hidden="true">❚❚</span>
+    <span id="autoLabel">Pause</span>
+  </button>
 
   <audio id="weddingMusic" preload="auto" loop>
     <source src="assets/wedding-music.mp3" type="audio/mpeg">
