@@ -16,7 +16,7 @@
     welcomeTelugu: "మా జీవితంలో ఒక అందమైన కొత్త అధ్యాయానికి మీ ఆశీస్సులు కావాలి.",
     messageTelugu: "మీ కుటుంబ సమేతంగా విచ్చేసి వధూవరులను ఆశీర్వదించవలసిందిగా మనస్ఫూర్తిగా ఆహ్వానిస్తున్నాము.",
     photo: "assets/temple-reference.jpg",
-    musicFile: "assets/wedding-instrumental.wav",
+    musicFile: "assets/wedding-music.mp3",
 
     // వరుడు — Groom
     groom: {
@@ -150,8 +150,6 @@
   const entry = byId("entryScreen");
   const openButton = byId("openInvitation");
   const audio = byId("weddingMusic");
-  const musicToggle = byId("musicToggle");
-  const musicLabel = byId("musicLabel");
   if (audio) {
     const musicSource = audio.querySelector("source");
     const configuredMusic = safe(data.musicFile);
@@ -162,23 +160,15 @@
   }
   let opened = false;
 
-  function updateMusicButton(playing) {
-    if (!musicToggle) return;
-    musicToggle.classList.toggle("is-playing", playing);
-    musicToggle.setAttribute("aria-pressed", String(playing));
-    musicToggle.setAttribute("aria-label", playing ? "Turn wedding music off" : "Turn wedding music on");
-    if (musicLabel) musicLabel.textContent = playing ? "Music off" : "Music";
-  }
+  let wantsMusic = false;
 
   async function startMusic() {
     if (!audio) return;
     try {
       audio.volume = 0.42;
       await audio.play();
-      updateMusicButton(true);
+      wantsMusic = true;
     } catch (error) {
-      updateMusicButton(false);
-      if (musicLabel) musicLabel.textContent = "Music unavailable";
       console.error("Wedding music could not start:", error);
     }
   }
@@ -200,17 +190,13 @@
     });
   }
 
-  if (musicToggle && audio) {
-    musicToggle.addEventListener("click", async () => {
-      if (audio.paused) await startMusic();
-      else {
-        audio.pause();
-        updateMusicButton(false);
-      }
+  // Never keep playing in the background: pause when the page is hidden,
+  // the tab/browser is closed or the app is switched away; resume on return.
+  if (audio) {
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) audio.pause();
+      else if (wantsMusic && audio.paused) audio.play().catch(() => {});
     });
-    audio.addEventListener("ended", () => updateMusicButton(false));
-    audio.addEventListener("pause", () => updateMusicButton(false));
-    audio.addEventListener("play", () => updateMusicButton(true));
+    window.addEventListener("pagehide", () => { wantsMusic = false; audio.pause(); });
   }
 })();
-
