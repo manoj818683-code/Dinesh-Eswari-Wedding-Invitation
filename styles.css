@@ -831,3 +831,15 @@ body, h1, h2, h3, p, small, span, div, button { font-synthesis: none; }
 
 /* ---------- Typography: NTR for all Telugu text ---------- */
 :root { --telugu: "NTR", "Suravaram", "Noto Serif Telugu", "Nirmala UI", "Gautami", serif; }
+
+/* ---------- Seamless hand-over from the entry artwork to the page ---------- */
+.entry-screen { transition: opacity 1.3s cubic-bezier(.4,0,.2,1), visibility 1.3s; }
+@media (max-width: 760px) {
+  /* same artwork, same fit as the entry photo, with the clasped hands removed:
+     the hands are shown once, in the opening scene, and don't peek between panels */
+  body {
+    background-image: linear-gradient(rgba(243,238,228,.14), rgba(243,238,228,.14)), url("assets/temple-bg-clean-mobile.jpg");
+    background-size: 100% 100vh; background-position: center top; background-repeat: no-repeat; background-attachment: fixed;
+  }
+  .entry-photo { transform: none; filter: none; }
+}

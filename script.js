@@ -190,15 +190,18 @@
       startMusic();
       // Start the door-opening animation immediately.
       entry.classList.add("is-opening");
+      // Doors part (1.55s). While the artwork is still showing, start melting the
+      // overlay into the page, which has the same background, and let content rise in.
       window.setTimeout(() => {
         entry.classList.add("is-gone");
-        window.setTimeout(() => entry.remove(), 700);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        startReveal();
+        window.setTimeout(() => entry.remove(), 1400);
         const heading = byId("top");
         if (heading) heading.setAttribute("tabindex", "-1");
-        window.scrollTo({ top: 0, behavior: "instant" });
         revealUi();
-        window.setTimeout(() => setAuto(true), 1800);
-      }, 3000);
+        window.setTimeout(() => setAuto(true), 3200);
+      }, 1900);
     });
   }
 
@@ -216,19 +219,26 @@
   // Scroll-reveal animation
   // ============================================================
   const revealTargets = document.querySelectorAll(
-    ".hero-copy, .gallery-frame, .couple-section, .couple-person, .message-inner, .events-section, .section-heading, .event-card, .event-detail, .site-footer"
+    ".brand, .hero-copy, .gallery-frame, .couple-section, .couple-person, .message-inner, .events-section, .section-heading, .event-card, .event-detail, .site-footer"
   );
   revealTargets.forEach((el) => el.classList.add("reveal"));
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((items) => {
-      items.forEach((item) => {
-        if (item.isIntersecting) { item.target.classList.add("in"); io.unobserve(item.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    revealTargets.forEach((el) => io.observe(el));
-  } else {
-    revealTargets.forEach((el) => el.classList.add("in"));
+  let revealStarted = false;
+  function startReveal() {
+    if (revealStarted) return;
+    revealStarted = true;
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((items) => {
+        items.forEach((item) => {
+          if (item.isIntersecting) { item.target.classList.add("in"); io.unobserve(item.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      revealTargets.forEach((el) => io.observe(el));
+    } else {
+      revealTargets.forEach((el) => el.classList.add("in"));
+    }
   }
+  // Without the opening scene (e.g. it failed to load) reveal straight away.
+  if (!entry) startReveal();
 
   // ============================================================
   // Auto-scroll with pause / play
