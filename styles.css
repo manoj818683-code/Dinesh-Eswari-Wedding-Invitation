@@ -508,3 +508,56 @@ a { color: inherit; }
   .wedding-time-row {gap: 6px;}
   .wedding-time-note {font-size: 18px;}
 }
+
+/* MOBILE — clear section partitions: solid paper panels over the fixed artwork */
+@media (max-width: 760px) {
+  :root { --panel: rgba(252, 248, 239, .96); --panel-edge: rgba(151,119,71,.55); }
+
+  /* Each section becomes its own panel; the florals stay visible in the side gutters */
+  .hero-copy,
+  .couple-section.section-shell,
+  .message-inner,
+  .events-section.section-shell,
+  .site-footer {
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(52,39,24,.16), inset 0 0 0 4px rgba(255,255,255,.45);
+  }
+
+  .hero-copy { padding: 22px 16px 24px; }
+  .hero-section { width: calc(100% - 28px); margin: 18px auto 16px; }
+
+  .photo-showcase.section-shell { width: calc(100% - 28px); margin: 0 auto 16px; }
+
+  .couple-section.section-shell,
+  .events-section.section-shell {
+    width: calc(100% - 28px);
+    margin: 0 auto 16px;
+    padding: 26px 12px 18px;
+  }
+
+  .message-band { background: none; border: 0; margin: 0 14px 16px; }
+  .message-inner { width: 100%; padding: 22px 16px 24px; }
+
+  /* Inner cards: lighter, inside the panel, with a visible gap between them */
+  .couple-card,
+  .event-card {
+    background: rgba(255,253,247,.9);
+    border: 1px solid rgba(151,119,71,.4);
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  .event-card::after, .couple-card::before { border-radius: 7px; }
+  .event-grid { gap: 16px; }
+
+  /* Darker, higher-contrast text */
+  .section-kicker, .event-label, .parent-label { color: #5e4c33; }
+  .event-detail small { color: #6b573b; }
+  .event-detail .address-line { color: #4f4538; }
+  .person-role { color: #3f301d; }
+  .message-te, .welcome-te, .parent-names, .event-detail p { color: #2f281f; }
+  .section-heading, .event-card h3 { color: #35291c; }
+
+  .site-footer { width: calc(100% - 28px); margin: 0 auto 80px; padding: 24px 16px 28px; }
+}
